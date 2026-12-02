@@ -1,9 +1,8 @@
 """
-Data collection for delivered payloads and builder bids from MEV-Boost relays.
-Rough version that worked for the sample; rate limits and timeouts still bite.
+pulls delivered payloads + builder bids from the public relays.
+rate limits and timeouts are annoying, just retry or skip.
 
-Usage:
-    python 01_collect_delivered.py --delivered 50000 --output data/raw
+usage: python 01_collect_delivered.py --delivered 50000 --output data/raw
 """
 
 import requests
@@ -26,6 +25,8 @@ logging.basicConfig(
     ]
 )
 log = logging.getLogger(__name__)
+
+# TODO: maybe parallelize the relay loop later, sequential is slow
 
 # note: some relays are flaky / rate-limit hard
 

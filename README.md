@@ -13,7 +13,7 @@ Code and data for the paper *Empirical Analysis of Proposer-Builder Separation o
 | Hourly ETH/USD | Coinbase, `1_collect/04_fetch_eth_price.py` | `data/eth_price_hourly.parquet` |
 | Top-bid files of the bid archive (Q1 2025 timing by relay and channel; top-bid record statistics) | Relayscan bid archive, `1_collect/02_download_bidarchive.py` | outputs only: `expected_output/relay_timing_q1_2025.csv`, `data/winner_cutoff_by_slot.parquet` |
 
-`data/bid_auction_stats.parquet` exceeds GitHub's file-size limit. Rebuild it with `1_collect/01_collect_delivered.py` and `1_collect/03_process_bids.py`, or ask the author for the file (sha256 in `data/README.md`). Everything else needed to reproduce the paper's numbers is in `data/`.
+`data/bid_auction_stats.parquet` exceeds GitHub's file-size limit. Rebuild it with `1_collect/01_collect_delivered.py` and `1_collect/03_process_bids.py`, or ask the author for the file (sha256 in `data/README.md`). Everything else needed to reproduce the paper's numbers is in `data/`. Some of the big files aren't in git.
 
 ## Reproduce
 

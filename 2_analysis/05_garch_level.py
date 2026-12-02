@@ -1,3 +1,4 @@
+# still tuning the starting values, sometimes the optimizer is finicky
 """Level GARCH: every number in the Ljung-Box table and the two GARCH tables of the paper.
 Also spot-checks three rows of Table 1 of the theory paper.
 Needs: pandas pyarrow numpy scipy statsmodels arch   (pip install them if missing)"""

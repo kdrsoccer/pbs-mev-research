@@ -1,3 +1,4 @@
+# still tuning the starting values, sometimes the optimizer is finicky
 """Figures:
   fig_garch_clustering       AR(5) residuals of log(1+v), their squares, and the Table 4 GARCH(1,1) conditional volatility
   fig_temporal_patterns      median and mean block value by hour (UTC) and by weekday, slot-derived time
