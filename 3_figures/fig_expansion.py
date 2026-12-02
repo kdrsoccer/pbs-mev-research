@@ -17,7 +17,7 @@ GENESIS = datetime.datetime(2020, 12, 1, 12, 0, 23)
 def slot_to_dt(slot):
     return GENESIS + datetime.timedelta(seconds=int(slot) * 12)
 
-# ── Load data ────────────────────────────────────────────────────
+# -- Load data ----------------------------------------------------
 print("Loading data...")
 df = pd.read_parquet(paths.WORK+'dedup.parquet')
 df = df.dropna(subset=['n_bids', 'value_eth'])
@@ -32,7 +32,7 @@ eth['hour_floor'] = eth['datetime'].dt.floor('h')
 print(f"  Delivered payloads: {len(df):,}")
 print(f"  ETH price candles:  {len(eth):,}")
 
-# ── ANALYSIS 1: ETH Price Decomposition ─────────────────────────
+# -- ANALYSIS 1: ETH Price Decomposition ------------------------─
 print("\n=== ANALYSIS 1: ETH Price Decomposition ===")
 
 # Merge ETH price onto delivered payloads by hour
@@ -112,7 +112,7 @@ plt.savefig(OUT + 'fig_eth_decomposition.png', dpi=150, bbox_inches='tight')   #
 plt.close()
 print("  Saved fig_eth_decomposition.pdf")
 
-# ── ANALYSIS 2: HHI-Margin Regression ───────────────────────────
+# -- ANALYSIS 2: HHI-Margin Regression --------------------------─
 print("\n=== ANALYSIS 2: HHI-Margin Regression ===")
 
 # Load builder market share data
@@ -202,7 +202,7 @@ try:
 except Exception as e:
     print(f"  HHI merge failed: {e} — will compute HHI inline")
 
-# ── ANALYSIS 3: Builder-Level Bidding Behavior ───────────────────
+# -- ANALYSIS 3: Builder-Level Bidding Behavior ------------------─
 print("\n=== ANALYSIS 3: Builder-Level Bidding Behavior ===")
 
 # Read a sample of bid archive files to get builder-level stats
@@ -283,7 +283,7 @@ if builder_records:
     # Save builder stats
     builder_stats.to_csv(paths.WORK+'builder_level_stats.csv', index=False)
 
-# ── ANALYSIS 4: Relay-Level Analysis ────────────────────────────
+# -- ANALYSIS 4: Relay-Level Analysis ----------------------------
 print("\n=== ANALYSIS 4: Relay-Level Analysis ===")
 
 if builder_records:
@@ -333,7 +333,7 @@ plt.savefig(OUT + 'fig_relay_analysis.pdf', dpi=150, bbox_inches='tight')
 plt.close()
 print("  Saved fig_relay_analysis.pdf")
 
-# ── ANALYSIS 5: GARCH on Bid Margins ────────────────────────────
+# -- ANALYSIS 5: GARCH on Bid Margins ----------------------------
 print("\n=== ANALYSIS 5: GARCH on Bid Margins ===")
 
 try:
@@ -387,7 +387,7 @@ except ImportError:
 except Exception as e:
     print(f"  GARCH error: {e}")
 
-# ── ANALYSIS 6: Validator Revenue Efficiency ─────────────────────
+# -- ANALYSIS 6: Validator Revenue Efficiency --------------------─
 print("\n=== ANALYSIS 6: Validator Revenue Efficiency ===")
 
 df_clean = df[

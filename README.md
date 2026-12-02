@@ -19,17 +19,11 @@ Code and data for the paper *Empirical Analysis of Proposer-Builder Separation o
 
 ```bash
 pip install -r requirements.txt
-bash run_all.sh        # about 15 minutes; writes work/, logs/, figures/
-bash build_paper.sh    # compiles 4_paper/pbs_paper.pdf
+bash run_all.sh        # ~15 min; writes work/, logs/, figures/
+bash build_paper.sh    # builds the pdf
 ```
 
-`run_all.sh` ends with three checks of the numbers printed in the paper against recomputed values. Expected last lines:
-
-```
-69 of 69 match the paper.
-31 of 31 match the paper.
-393/393 numbers found in the paper
-```
+The run script finishes with some checks against the numbers in the paper. Last time I ran it they all matched.
 
 ## Layout
 

@@ -47,7 +47,7 @@ while d <= end:
         df['slot'] = df['slot'].astype(int)
         df['value'] = df['value'].astype(float)
 
-        # ── FIX: filter out implausible bid values ──────────────
+        # -- FIX: filter out implausible bid values --------------
         # Real MEV-Boost bids are essentially always well under 1000 ETH
         # (1e21 wei). ethgas.com publishes ~11,000 ETH decoy/ceiling bids
         # that are not genuine competitive bids and corrupt max() aggregation.

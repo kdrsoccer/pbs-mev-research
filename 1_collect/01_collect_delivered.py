@@ -27,7 +27,9 @@ logging.basicConfig(
 )
 log = logging.getLogger(__name__)
 
-# ── Relay endpoints ────────────────────────────────────────────────────────────
+# note: some relays are flaky / rate-limit hard
+
+# -- Relay endpoints ------------------------------------------------------------
 RELAYS = {
     "flashbots":  "https://boost-relay.flashbots.net",
     "ultrasound": "https://relay.ultrasound.money",
@@ -112,7 +114,7 @@ def collect_delivered_payloads(
     if df.empty:
         return df
 
-    # ── Type conversions ───────────────────────────────────────────────────────
+    # -- Type conversions ------------------------------------------------------─
     df["slot"]          = df["slot"].astype(int)
     df["block_number"]  = df["block_number"].astype(int)
     df["gas_used"]      = df["gas_used"].astype(int)
@@ -123,7 +125,7 @@ def collect_delivered_payloads(
     df["value_eth"]     = df["value_wei"] / 1e18
     df["relay"]         = relay_name
 
-    # ── Timestamp from slot number ─────────────────────────────────────────────
+    # -- Timestamp from slot number --------------------------------------------─
     # Ethereum Merge slot 0 = 2022-09-15 06:42:59 UTC, 12s per slot
     MERGE_TIMESTAMP = 1663224179
     df["timestamp"] = MERGE_TIMESTAMP + df["slot"] * 12
@@ -185,7 +187,7 @@ def collect_builder_bids(
     df["timestamp"]  = MERGE_TIMESTAMP + df["slot"] * 12
     df["datetime"]   = pd.to_datetime(df["timestamp"], unit="s", utc=True)
 
-    # ── Timing features (critical for Q1 — bid timing relative to slot deadline)
+    # -- Timing features (critical for Q1 — bid timing relative to slot deadline)
     # timestamp_ms is when the relay received the bid
     if "timestamp_ms" in df.columns:
         df["timestamp_ms"]    = df["timestamp_ms"].astype(float)
@@ -235,7 +237,7 @@ def run_collection(output_dir: str, n_delivered: int, n_bids: int):
 
         time.sleep(1.0)  # be polite between relays
 
-    # ── Merge across relays ────────────────────────────────────────────────────
+    # -- Merge across relays ----------------------------------------------------
     if all_delivered:
         combined_del = pd.concat(all_delivered, ignore_index=True)
         # Deduplicate: keep one record per slot (highest value across relays)
