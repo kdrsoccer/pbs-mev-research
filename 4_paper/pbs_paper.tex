@@ -14,11 +14,10 @@
 \title{Empirical Analysis of Proposer-Builder Separation on Ethereum: \\
 Auction Dynamics, MEV Volatility Clustering, and Market Concentration}
 
-\author[1]{Kyle D. Rothwell\thanks{Stevens Institute of Technology, Department of Computer Science. Email: kdrothwell48@icloud.com.}}
-\author[2]{Hao Fu\thanks{Stevens Institute of Technology, Department of Financial Engineering.}}
-\affil[1,2]{Working Paper --- Stevens Institute of Technology}
+\author{Kyle D. Rothwell\thanks{Stevens Institute of Technology, Department of Computer Science. Email: kdrothwell48@icloud.com.}}
+\affil{Working Paper --- Stevens Institute of Technology}
 
-\date{November 2026}
+\date{December 2026}
 
 \usepackage{placeins}
 \begin{document}
@@ -26,35 +25,26 @@ Auction Dynamics, MEV Volatility Clustering, and Market Concentration}
 \maketitle
 
 \begin{abstract}
-We study Proposer-Builder Separation (PBS) on Ethereum using 1,271,079
-delivered payloads from five MEV-Boost relays (September 2024--May 2026) and
-every bid recorded for 1,219,842 of those slots in the Relayscan bid archive
-\citep{relayscan2024}, 3.7 billion bids in all, the longest-horizon bid-level
-study of MEV-Boost auctions to date.
-
-Block values rise with their own recent volatility (Spearman $\rho = 0.494$;
-$0.414$ on a non-overlapping earlier window) and with ETH price volatility
-($\rho = 0.245$, hourly), but not with the ETH price level ($R^2 = 0.0001$).
-Block values are a level process: first-differencing them induces spurious
-ARCH effects, so GARCH on ``returns'' is misspecified by construction. On the
-AR-filtered level, conditional heteroskedasticity is highly persistent
-(GARCH(1,1): $\hat\alpha = 0.044$, $\hat\beta = 0.965$), at the integrated
-boundary.
-
-Builders bid under many public keys. Grouping keys by public builder label
-and shared blocks, on all 4.1 million MEV-Boost blocks of the period, the HHI
-is 344 by key and 3,080 by operator (3,883 with beaverbuild counted in
-BuilderNet). It exceeds 2,500 in every week, falls from about 4,600 to 3,500
-over the sample, and Titan alone builds 47\% of blocks. Our five-relay sample
-under-represents Titan, so auction statistics are re-weighted to market
-shares. A median slot receives 2,748 bids from 50 keys and about 25
-operators. When the winning bid arrives it stands 1.08\% above the best live
-bid of any other operator at the median (zero by key), and the margin narrows
-from 2--3\% through mid-2025 to under 0.3\% from late 2025. A rival's live bid is
+Builders in Ethereum's MEV-Boost auctions bid under many public keys, so
+statistics computed by key overstate competition. We link keys to operators
+using public builder labels and shared blocks, and measure concentration and
+bidding margins at the operator level, using every bid in the Relayscan
+archive \citep{relayscan2024} for 1.22 million slots (3.7 billion bids,
+September 2024 to May 2026) and all 4.1 million MEV-Boost blocks of the
+period. We make three contributions. First, concentration is about nine times
+higher than key-level measures show: the HHI is 344 by key and 3,080 by
+operator, it exceeds 2,500 in every week, and Titan alone builds 47\% of
+blocks. Second, we measure how contested each auction is. Re-weighted to
+market shares, the winning bid stands 1.08\% above the best live bid of any
+other operator at the median (zero by key), and this margin narrows from
+2--3\% through mid-2025 to under 0.3\% from late 2025. A rival's live bid is
 higher in 18\% of slots, but per-relay traces show such bids are a median of
-12\,ms old. Bid timing in the archive's top-bid files differs by over six
-seconds across relays, which we trace to the collection channel. Seasonality
-by hour and weekday is highly significant.
+12\,ms old. Third, we show that block values are a level process:
+first-differencing them induces spurious ARCH effects, so GARCH on
+``returns'' is misspecified, and block values rise with ETH price
+volatility, not with the price level. We also document that bid timing in
+the archive's top-bid files differs by over six seconds across relays, which
+we trace to the collection channel.
 
 \vspace{1em}
 \noindent\textbf{Keywords:} Proposer-Builder Separation, Maximal Extractable
@@ -1904,6 +1894,9 @@ regime-switching models to the level series to separate long-memory volatility
 from unconditional-variance shifts; and pursue authenticated relay access across a
 broader, market-share-weighted relay set to assess the sensitivity of the
 reported findings to the BloXroute-dominated composition of the current sample.
+
+\section*{Acknowledgments}
+I thank Hao Fu for introducing me to MEV and proposer-builder separation, and for comments on a draft of this paper.
 
 %==================================================================
 
