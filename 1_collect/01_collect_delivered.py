@@ -1,14 +1,9 @@
 """
-PBS Research Pipeline — Module 1: Data Collection
-Kyle Rothwell | Stevens Institute of Technology
-
-Pulls builder bid traces and delivered payload data from multiple
-MEV-Boost relays and saves to local parquet files for analysis.
-
-Run this first. Estimated collection time: 30–60 minutes for 100k slots.
+Data collection for delivered payloads and builder bids from MEV-Boost relays.
+Rough version that worked for the sample; rate limits and timeouts still bite.
 
 Usage:
-    python 01_data_collector.py --slots 50000 --output data/raw
+    python 01_collect_delivered.py --delivered 50000 --output data/raw
 """
 
 import requests
